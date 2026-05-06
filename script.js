@@ -663,7 +663,7 @@ const modelPairs = [
 ];
 
 const state = {
-  lang: "zh",
+  lang: "en",
   activeQuest: null,
   activeStep: 0,
   stats: {
