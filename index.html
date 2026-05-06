@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>手機門市新人任務</title>
+    <title>Phone Store Rookie Quests</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -49,6 +49,13 @@
           <p class="eyebrow">Quest Map</p>
           <h2>選擇今天的訓練任務</h2>
         </div>
+        <div class="retry-strip hidden" id="retryStrip">
+          <div>
+            <strong id="retryTitle">Retry Deck</strong>
+            <span id="retryCount">0 cards need practice</span>
+          </div>
+          <button class="ghost-button" id="retryBtn" type="button">Practice now</button>
+        </div>
         <div class="quest-map" id="questMap"></div>
       </section>
 
@@ -61,16 +68,34 @@
         <div class="scenario">
           <p class="eyebrow" id="questTag"></p>
           <h2 id="questTitle"></h2>
+          <div class="quest-meta" id="questMeta"></div>
           <p id="scenarioText"></p>
         </div>
 
+        <div class="customer-status" aria-label="Customer status">
+          <div>
+            <span id="moodLabel">Mood</span>
+            <strong id="moodValue">Curious</strong>
+          </div>
+          <div class="trust-meter">
+            <span id="trustLabel">Customer trust</span>
+            <div class="trust-track">
+              <div class="trust-fill" id="trustFill"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="phone-scene" aria-live="polite">
-          <div class="customer-avatar" id="customerAvatar">客</div>
+          <div class="customer-avatar mood-neutral" id="customerAvatar" aria-label="Customer expression">
+            <span class="face-eyes"></span>
+            <span class="face-mouth"></span>
+          </div>
           <div class="chat-bubble">
             <span>客人</span>
             <p id="customerLine"></p>
           </div>
         </div>
+        <div class="reaction-pop hidden" id="reactionPop"></div>
 
         <div class="choices" id="choices"></div>
 

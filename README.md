@@ -16,8 +16,13 @@ The concept is based on quest-style learning: instead of only reading SOPs or me
 - One-click Chinese / English language switch
 - Customer scenario decision questions
 - Instant feedback
+- Quest type and difficulty labels
+- Customer trust meter and mood state
+- Customer reaction feedback after each answer
+- Retry Deck for missed or incomplete answers
 - Five skill scores: diagnosis, product knowledge, judgment, sales, and trust
 - Manager review page
+- FAQ Battle Cards for common repair and accessory questions
 - iPhone model matching game
 - iPhone 17 series visual notes and mini quiz
 
@@ -28,6 +33,7 @@ The concept is based on quest-style learning: instead of only reading SOPs or me
 3. Price Objection Challenge
 4. iPhone Model Lab
 5. iPhone 17 Detail Lab
+6. FAQ Battle Cards
 
 ## How to Use
 

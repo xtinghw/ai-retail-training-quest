@@ -13,6 +13,16 @@ const i18n = {
     totalScore: "總分",
     retrain: "建議複訓",
     done: "已完成",
+    questType: "任務類型",
+    difficulty: "難度",
+    retryDeck: "Retry Deck 錯題複訓",
+    retryEmpty: "目前沒有錯題卡",
+    retryCount: "張卡需要複訓",
+    practiceNow: "開始複訓",
+    mood: "客人情緒",
+    customerTrust: "客人信任",
+    noRetryTitle: "錯題已清空",
+    noRetryText: "目前沒有需要複訓的卡，先回任務地圖挑戰新關卡。",
     best: "最佳判斷",
     ok: "可以更完整",
     fix: "需要修正",
@@ -34,6 +44,31 @@ const i18n = {
     cardModel: "型號",
     cardFeature: "特徵",
     hiddenCard: "點我翻牌",
+    reactions: {
+      good: "客人更安心了",
+      ok: "客人還在觀望",
+      bad: "客人開始不信任"
+    },
+    moods: {
+      curious: "好奇",
+      unsure: "猶豫",
+      confident: "放心",
+      annoyed: "不耐煩",
+      worried: "擔心"
+    },
+    types: {
+      repair: "維修問診",
+      sales: "銷售推薦",
+      model: "型號辨識",
+      faq: "常見問答",
+      retry: "錯題複訓"
+    },
+    difficulties: {
+      easy: "Easy",
+      normal: "Normal",
+      hard: "Hard",
+      boss: "Boss"
+    },
     ready: "可以安排低風險真實接待，店長在旁邊補位。",
     needsPractice: "還需要多做角色扮演，先把問診和說明流程練穩。",
     quality: { good: "佳", ok: "可", bad: "修正" },
@@ -66,6 +101,16 @@ const i18n = {
     totalScore: "Total score",
     retrain: "Retrain focus",
     done: "Completed",
+    questType: "Quest type",
+    difficulty: "Difficulty",
+    retryDeck: "Retry Deck",
+    retryEmpty: "No practice cards yet",
+    retryCount: "cards need practice",
+    practiceNow: "Practice now",
+    mood: "Mood",
+    customerTrust: "Customer trust",
+    noRetryTitle: "Retry deck cleared",
+    noRetryText: "There are no cards to practice right now. Return to the quest map and try a new mission.",
     best: "Best choice",
     ok: "Could be stronger",
     fix: "Needs correction",
@@ -87,6 +132,31 @@ const i18n = {
     cardModel: "Model",
     cardFeature: "Clue",
     hiddenCard: "Tap to flip",
+    reactions: {
+      good: "Customer trust went up",
+      ok: "Customer is still deciding",
+      bad: "Customer trust dropped"
+    },
+    moods: {
+      curious: "Curious",
+      unsure: "Unsure",
+      confident: "Confident",
+      annoyed: "Annoyed",
+      worried: "Worried"
+    },
+    types: {
+      repair: "Repair Intake",
+      sales: "Sales",
+      model: "Model ID",
+      faq: "FAQ Battle",
+      retry: "Retry Deck"
+    },
+    difficulties: {
+      easy: "Easy",
+      normal: "Normal",
+      hard: "Hard",
+      boss: "Boss"
+    },
     ready: "Ready for low-risk live customer practice with the manager nearby.",
     needsPractice: "Needs more role-play first, especially on diagnosis flow and clear explanation.",
     quality: { good: "Good", ok: "OK", bad: "Fix" },
@@ -116,6 +186,9 @@ const quests = [
       en: "Charging Issue Customer"
     },
     accent: "#4c9a7c",
+    type: "repair",
+    difficulty: "normal",
+    initialMood: "worried",
     summary: {
       zh: "練習問診順序，避免太早判斷維修。",
       en: "Practice diagnosis order before jumping to repair."
@@ -264,6 +337,9 @@ const quests = [
     tag: "Quest 02",
     title: { zh: "保護貼推薦", en: "Screen Protector Recommendation" },
     accent: "#426c9d",
+    type: "sales",
+    difficulty: "easy",
+    initialMood: "curious",
     summary: {
       zh: "把客人的便宜需求，轉成使用情境推薦。",
       en: "Turn a price question into a usage-based recommendation."
@@ -385,6 +461,9 @@ const quests = [
     tag: "Quest 03",
     title: { zh: "價格異議挑戰", en: "Price Objection Challenge" },
     accent: "#df6b57",
+    type: "sales",
+    difficulty: "hard",
+    initialMood: "unsure",
     summary: {
       zh: "練習面對比價，不跟客人吵價格。",
       en: "Handle price comparison without arguing."
@@ -506,6 +585,8 @@ const quests = [
     tag: "Quest 04",
     title: { zh: "iPhone 型號辨識室", en: "iPhone Model Lab" },
     accent: "#d9a441",
+    type: "model",
+    difficulty: "normal",
     summary: {
       zh: "從 iPhone 5 到 17 Pro Max，練習用外觀線索辨識世代。",
       en: "Recognize iPhone generations from 5 through 17 Pro Max by exterior clues."
@@ -517,11 +598,208 @@ const quests = [
     tag: "Quest 05",
     title: { zh: "iPhone 17 細分辨識", en: "iPhone 17 Detail Lab" },
     accent: "#6f8fba",
+    type: "model",
+    difficulty: "hard",
     summary: {
       zh: "用圖片筆記細分 iPhone 17、iPhone Air、17 Pro、17 Pro Max。",
       en: "Use annotated images to separate iPhone 17, iPhone Air, 17 Pro, and 17 Pro Max."
     },
     custom: "modelDetail"
+  },
+  {
+    id: "faq-battle",
+    tag: "Quest 06",
+    title: { zh: "FAQ Battle Cards", en: "FAQ Battle Cards" },
+    accent: "#4f74b8",
+    type: "faq",
+    difficulty: "boss",
+    initialMood: "unsure",
+    summary: {
+      zh: "練習手機維修配件客戶最常見問題的專業回答。",
+      en: "Practice professional answers to common phone repair and accessory questions."
+    },
+    scenario: {
+      zh: "這是一組門市常見問答戰鬥卡。客人連續提出疑問，你要用清楚、不誇大、能建立信任的方式回答。",
+      en: "This is a battle deck of common store questions. Answer clearly without overpromising, while building customer trust."
+    },
+    steps: [
+      {
+        line: {
+          zh: "為什麼你們的充電線比網路貴？",
+          en: "Why is your charging cable more expensive than online?"
+        },
+        choices: [
+          {
+            text: {
+              zh: "網路可能比較便宜，我們的差異是現場測試、確認相容、現貨和保固能直接回店處理。",
+              en: "Online can be cheaper. Here we can test it on-site, confirm compatibility, provide stock now, and handle warranty directly."
+            },
+            quality: "good",
+            feedback: {
+              zh: "先承認價格差，再說門市價值。這樣不會像在跟客人辯論。",
+              en: "You acknowledge the price difference first, then explain store value without sounding argumentative."
+            },
+            points: { sales: 10, trust: 10, product: 4 }
+          },
+          {
+            text: {
+              zh: "網路的很多都是假的，所以不能比。",
+              en: "A lot of online ones are fake, so you cannot compare."
+            },
+            quality: "ok",
+            feedback: {
+              zh: "可能有這種情況，但語氣容易變成攻擊網路商品。講你能提供的保障會更穩。",
+              en: "That can happen, but it sounds like attacking online products. Your guarantees are stronger evidence."
+            },
+            points: { sales: 2, trust: -2 }
+          },
+          {
+            text: {
+              zh: "嫌貴就去網路買。",
+              en: "If it is too expensive, buy it online."
+            },
+            quality: "bad",
+            feedback: {
+              zh: "這會直接失去客人。比價型客人其實最需要你講清楚價值。",
+              en: "This loses the customer immediately. Price-comparison customers need a clearer value explanation."
+            },
+            points: { sales: -8, trust: -10 }
+          }
+        ]
+      },
+      {
+        line: {
+          zh: "手機充不進電，是不是電池壞了？",
+          en: "My phone will not charge. Is the battery broken?"
+        },
+        choices: [
+          {
+            text: {
+              zh: "不一定。我們先測線、充電頭、充電孔和手機反應，再判斷是否需要維修檢測。",
+              en: "Not necessarily. We should test the cable, adapter, charging port, and phone response before deciding on repair inspection."
+            },
+            quality: "good",
+            feedback: {
+              zh: "這是標準問診回答：不亂承諾，先排除低風險原因。",
+              en: "This is a strong intake answer: no overpromising, and low-risk causes are ruled out first."
+            },
+            points: { diagnosis: 10, judgement: 10, trust: 8 }
+          },
+          {
+            text: {
+              zh: "對，通常就是電池壞了。",
+              en: "Yes, it is usually the battery."
+            },
+            quality: "bad",
+            feedback: {
+              zh: "太早判斷。充電線、頭、孔位、系統反應都還沒確認。",
+              en: "Too early. Cable, adapter, port, and system response have not been checked yet."
+            },
+            points: { judgement: -8, trust: -7 }
+          },
+          {
+            text: {
+              zh: "你先買新線，如果還不行再說。",
+              en: "Buy a new cable first. If it still does not work, come back."
+            },
+            quality: "ok",
+            feedback: {
+              zh: "可能會成交，但不夠專業。先現場測試更能建立信任。",
+              en: "It may sell a cable, but it is not professional enough. On-site testing builds more trust."
+            },
+            points: { sales: 3, trust: -2 }
+          }
+        ]
+      },
+      {
+        line: {
+          zh: "進水機可以保證修好嗎？",
+          en: "Can you guarantee a water-damaged phone will be fully repaired?"
+        },
+        choices: [
+          {
+            text: {
+              zh: "進水狀況要檢測後才知道，因為可能影響多個零件。我們可以先說明檢測流程和可能風險。",
+              en: "We need to inspect it first because water can affect multiple parts. We can explain the inspection process and likely risks."
+            },
+            quality: "good",
+            feedback: {
+              zh: "很好。進水不能保證，重點是流程、風險和透明溝通。",
+              en: "Good. Water damage cannot be guaranteed; process, risk, and transparency matter."
+            },
+            points: { judgement: 10, trust: 10, diagnosis: 6 }
+          },
+          {
+            text: {
+              zh: "可以，我們技師很厲害。",
+              en: "Yes, our technician is very good."
+            },
+            quality: "bad",
+            feedback: {
+              zh: "這是高風險承諾。進水問題可能延遲發生，不能用保證語氣。",
+              en: "This is a risky promise. Water damage can show delayed issues, so avoid guarantee language."
+            },
+            points: { trust: -10, judgement: -8 }
+          },
+          {
+            text: {
+              zh: "很難說，可能沒救。",
+              en: "Hard to say. It may be hopeless."
+            },
+            quality: "ok",
+            feedback: {
+              zh: "你有避免保證，但太負面。應該改成檢測流程和下一步。",
+              en: "You avoided a guarantee, but the tone is too negative. Move to inspection and next steps."
+            },
+            points: { trust: -3, judgement: 2 }
+          }
+        ]
+      },
+      {
+        line: {
+          zh: "為什麼一定要確認 iPhone 型號？看起來都差不多。",
+          en: "Why do you need to confirm the exact iPhone model? They look similar."
+        },
+        choices: [
+          {
+            text: {
+              zh: "因為保護殼、保護貼、鏡頭貼和維修零件可能只差一點點，但尺寸和孔位不同就不能共用。",
+              en: "Cases, screen protectors, camera protectors, and repair parts can look almost identical but differ in size and cutouts."
+            },
+            quality: "good",
+            feedback: {
+              zh: "很實用。你把型號確認連到客人會在意的配件合不合。",
+              en: "Useful answer. You connect model checking to accessory fit, which customers care about."
+            },
+            points: { product: 10, judgement: 6, trust: 5 }
+          },
+          {
+            text: {
+              zh: "因為我們系統要輸入。",
+              en: "Because our system needs it."
+            },
+            quality: "ok",
+            feedback: {
+              zh: "這是內部理由，客人不一定在意。要說明它如何避免拿錯配件。",
+              en: "That is an internal reason. Explain how it prevents the wrong accessory instead."
+            },
+            points: { product: 2, trust: -1 }
+          },
+          {
+            text: {
+              zh: "不確認也可以，你說哪台我就拿哪台。",
+              en: "We do not need to confirm. I will grab whatever model you say."
+            },
+            quality: "bad",
+            feedback: {
+              zh: "這會增加拿錯配件和客訴風險。新人要養成確認習慣。",
+              en: "This increases wrong-fit and complaint risk. New staff need the habit of confirming."
+            },
+            points: { product: -6, judgement: -8, trust: -5 }
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -678,7 +956,11 @@ const state = {
   flipped: [],
   matchedPairs: 0,
   detailQuizMode: false,
-  detailQuestion: 0
+  detailQuestion: 0,
+  customerTrust: 60,
+  customerMood: "curious",
+  retryDeck: [],
+  retryMode: false
 };
 
 const mapView = document.querySelector("#mapView");
@@ -695,6 +977,8 @@ const detailGrid = document.querySelector("#detailGrid");
 const detailQuiz = document.querySelector("#detailQuiz");
 const detailChoices = document.querySelector("#detailChoices");
 const detailFeedback = document.querySelector("#detailFeedback");
+const retryStrip = document.querySelector("#retryStrip");
+const reactionPop = document.querySelector("#reactionPop");
 
 function text(value) {
   if (typeof value === "string") return value;
@@ -717,6 +1001,10 @@ function updateStaticText() {
   document.querySelector("#langBtn").textContent = state.lang === "zh" ? "EN" : "中文";
   document.querySelector("#mapView .eyebrow").textContent = copy("mapEyebrow");
   document.querySelector("#mapView h2").textContent = copy("mapTitle");
+  document.querySelector("#retryTitle").textContent = copy("retryDeck");
+  document.querySelector("#retryBtn").textContent = copy("practiceNow");
+  document.querySelector("#moodLabel").textContent = copy("mood");
+  document.querySelector("#trustLabel").textContent = copy("customerTrust");
   document.querySelector("#backBtn").textContent = copy("backMap");
   document.querySelector("#nextBtn").textContent = copy("next");
   document.querySelector("#resultView .eyebrow").textContent = copy("managerEyebrow");
@@ -747,6 +1035,22 @@ function updateStats() {
   });
 }
 
+function updateCustomerStatus() {
+  document.querySelector("#moodValue").textContent = copy(`moods.${state.customerMood}`);
+  const trust = clampScore(state.customerTrust);
+  const trustFill = document.querySelector("#trustFill");
+  trustFill.style.width = `${trust}%`;
+  trustFill.style.background = trust >= 72 ? "var(--mint)" : trust >= 44 ? "var(--gold)" : "var(--coral)";
+}
+
+function questMetaHtml(quest, retry = false) {
+  const type = retry ? "retry" : quest.type;
+  return `
+    <span class="meta-chip ${type}">${copy(`types.${type}`)}</span>
+    <span class="meta-chip">${copy(`difficulties.${quest.difficulty || "normal"}`)}</span>
+  `;
+}
+
 function showView(view) {
   [mapView, playView, resultView, modelView, modelDetailView].forEach((item) => item.classList.add("hidden"));
   view.classList.remove("hidden");
@@ -754,6 +1058,7 @@ function showView(view) {
 
 function renderMap() {
   updateStaticText();
+  renderRetryStrip();
   questMap.innerHTML = "";
   quests.forEach((quest) => {
     const done = state.history.some((item) => item.id === quest.id);
@@ -764,11 +1069,20 @@ function renderMap() {
     button.innerHTML = `
       <small>${quest.tag}${done ? ` · ${copy("done")}` : ""}</small>
       <strong>${text(quest.title)}</strong>
+      <div class="card-meta">${questMetaHtml(quest)}</div>
       <p>${text(quest.summary)}</p>
     `;
     button.addEventListener("click", () => startQuest(quest.id));
     questMap.appendChild(button);
   });
+}
+
+function renderRetryStrip() {
+  const count = state.retryDeck.length;
+  retryStrip.classList.toggle("hidden", count === 0);
+  document.querySelector("#retryCount").textContent = count === 0
+    ? copy("retryEmpty")
+    : `${count} ${copy("retryCount")}`;
 }
 
 function startQuest(id) {
@@ -784,6 +1098,31 @@ function startQuest(id) {
 
   state.activeQuest = quest;
   state.activeStep = 0;
+  state.retryMode = false;
+  state.customerTrust = 60;
+  state.customerMood = quest.initialMood || "curious";
+  renderStep();
+  showView(playView);
+}
+
+function startRetryDeck() {
+  state.activeQuest = {
+    id: "retry-deck",
+    tag: "Retry Deck",
+    title: { zh: "錯題複訓", en: "Retry Deck" },
+    type: "retry",
+    difficulty: "normal",
+    accent: "#e3b64b",
+    scenario: {
+      zh: "這些是你剛才答錯或答得不夠完整的卡。重新練一次，把回答修正到能上場使用。",
+      en: "These are cards you missed or answered incompletely. Practice again until the response is ready for the shop floor."
+    },
+    steps: state.retryDeck.map((item) => item.step)
+  };
+  state.activeStep = 0;
+  state.retryMode = true;
+  state.customerTrust = 50;
+  state.customerMood = "unsure";
   renderStep();
   showView(playView);
 }
@@ -794,12 +1133,15 @@ function renderStep() {
   document.querySelector("#stepPill").textContent = `${state.activeStep + 1} / ${quest.steps.length}`;
   document.querySelector("#questTag").textContent = quest.tag;
   document.querySelector("#questTitle").textContent = text(quest.title);
+  document.querySelector("#questMeta").innerHTML = questMetaHtml(quest, state.retryMode);
   document.querySelector("#scenarioText").textContent = text(quest.scenario);
   document.querySelector("#customerLine").textContent = text(step.line);
   document.querySelector(".chat-bubble span").textContent = copy("customer");
-  document.querySelector("#customerAvatar").style.background = quest.accent;
+  setCustomerFace("neutral");
+  reactionPop.classList.add("hidden");
   feedbackBox.classList.add("hidden");
   choicesEl.innerHTML = "";
+  updateCustomerStatus();
 
   step.choices.forEach((choice) => {
     const button = document.createElement("button");
@@ -818,9 +1160,12 @@ function chooseAnswer(choice, selectedButton) {
   });
 
   selectedButton.classList.add("selected", choice.quality);
+  selectedButton.classList.add("answer-pulse");
   Object.entries(choice.points).forEach(([key, value]) => {
     state.stats[key] = clampScore(state.stats[key] + value);
   });
+  applyCustomerReaction(choice);
+  addRetryCard(choice);
 
   state.history.push({
     id: state.activeQuest.id,
@@ -838,6 +1183,43 @@ function chooseAnswer(choice, selectedButton) {
   document.querySelector("#feedbackText").textContent = text(choice.feedback);
   feedbackBox.classList.remove("hidden");
   updateStats();
+  updateCustomerStatus();
+}
+
+function applyCustomerReaction(choice) {
+  const trustDelta = { good: 12, ok: -2, bad: -14 }[choice.quality];
+  state.customerTrust = clampScore(state.customerTrust + trustDelta);
+  state.customerMood = {
+    good: "confident",
+    ok: state.customerTrust < 50 ? "worried" : "unsure",
+    bad: "annoyed"
+  }[choice.quality];
+  setCustomerFace({ good: "happy", ok: "neutral", bad: "sad" }[choice.quality]);
+
+  reactionPop.textContent = copy(`reactions.${choice.quality}`);
+  reactionPop.classList.remove("hidden");
+  const avatar = document.querySelector("#customerAvatar");
+  avatar.classList.remove("react");
+  void avatar.offsetWidth;
+  avatar.classList.add("react");
+}
+
+function setCustomerFace(expression) {
+  const avatar = document.querySelector("#customerAvatar");
+  avatar.classList.remove("mood-happy", "mood-neutral", "mood-sad");
+  avatar.classList.add(`mood-${expression}`);
+}
+
+function addRetryCard(choice) {
+  if (choice.quality === "good" || state.retryMode) return;
+  const step = state.activeQuest.steps[state.activeStep];
+  const retryKey = `${state.activeQuest.id}-${state.activeStep}-${text(choice.text)}`;
+  if (state.retryDeck.some((item) => item.key === retryKey)) return;
+  state.retryDeck.push({
+    key: retryKey,
+    step,
+    sourceQuest: text(state.activeQuest.title)
+  });
 }
 
 function renderResult() {
@@ -980,6 +1362,8 @@ function renderModelDetail() {
     <article class="phone-note-card">
       <div class="phone-art official-art">
         <img src="${model.image}" alt="${text(model.name)} official Apple product image" loading="lazy" />
+      </div>
+      <div class="phone-note-tags">
         <div class="note-pin camera">${text(model.pins.camera)}</div>
         <div class="note-pin size">${text(model.pins.size)}</div>
         <div class="note-pin button">${text(model.pins.button)}</div>
@@ -1054,6 +1438,12 @@ document.querySelector("#nextBtn").addEventListener("click", () => {
     renderStep();
     return;
   }
+  if (state.retryMode) {
+    state.retryDeck = [];
+    renderMap();
+    showView(mapView);
+    return;
+  }
   renderResult();
   showView(resultView);
 });
@@ -1079,6 +1469,14 @@ document.querySelector("#finishBtn").addEventListener("click", () => {
 });
 
 document.querySelector("#shuffleBtn").addEventListener("click", startModelLab);
+
+document.querySelector("#retryBtn").addEventListener("click", () => {
+  if (state.retryDeck.length === 0) {
+    renderMap();
+    return;
+  }
+  startRetryDeck();
+});
 
 document.querySelector("#detailModeBtn").addEventListener("click", () => {
   state.detailQuizMode = !state.detailQuizMode;
@@ -1106,6 +1504,8 @@ document.querySelector("#resetBtn").addEventListener("click", () => {
     trust: 0
   };
   state.history = [];
+  state.retryDeck = [];
+  state.retryMode = false;
   state.flipped = [];
   state.matchedPairs = 0;
   state.detailQuizMode = false;
